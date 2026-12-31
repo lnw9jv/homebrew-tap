@@ -1,0 +1,27 @@
+name: Formula audit
+
+on:
+  pull_request:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Add local tap under test
+        run: brew tap --custom-remote lnw9jv/tap "$GITHUB_WORKSPACE"
+      - name: Trust the checked-out tap
+        run: brew trust --tap lnw9jv/tap
+      - name: Audit formula
+        run: brew audit --strict --online lnw9jv/tap/awsctx
+      - name: Install and test formula
+        run: |
+          brew install --formula lnw9jv/tap/awsctx
+          brew test --verbose lnw9jv/tap/awsctx

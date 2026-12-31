@@ -1,7 +1,6 @@
 class Awsctx < Formula
   desc "Switch AWS profiles and regions"
   homepage "https://github.com/lnw9jv/awsctx"
-  version "0.2.0"
   license "MIT"
 
   on_macos do
@@ -30,7 +29,7 @@ class Awsctx < Formula
 
   def install
     bin.install "awsctx"
-    generate_completions_from_executable bin/"awsctx", "completion", shells: [:bash, :zsh, :fish]
+    generate_completions_from_executable bin/"awsctx", "completion"
   end
 
   def caveats
@@ -43,6 +42,6 @@ class Awsctx < Formula
   end
 
   test do
-    assert_equal "awsctx version 0.2.0", shell_output("#{bin}/awsctx --version").strip
+    assert_equal "awsctx version #{version}", shell_output("#{bin}/awsctx --version").strip
   end
 end
